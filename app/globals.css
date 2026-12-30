@@ -24,6 +24,7 @@
 
 
 /* Encabezado global fijo a pantalla completa y con altura reducida */
+.site-header.nav{padding:0;border-top:0;border-bottom:1px solid var(--line)}
 .site-header{position:sticky;top:0;z-index:1000;width:100%;margin:0;background:rgba(8,9,12,.97);backdrop-filter:blur(14px);border:0;border-bottom:1px solid var(--line)}
 .site-header-inner{width:min(1120px,calc(100% - 40px));min-height:36px;padding:0;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .site-header .brand{flex:0 0 auto;white-space:nowrap;font-size:17px}
