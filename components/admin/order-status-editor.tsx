@@ -1,0 +1,5 @@
+'use client';
+import {useState} from 'react';
+import {createClient} from '@/lib/supabase/client';
+const options=[['pending','Pendiente'],['confirmed','Confirmado'],['preparing','En preparación'],['shipped','Enviado'],['delivered','Entregado'],['cancelled','Cancelado']];
+export function OrderStatusEditor({id,initial}:{id:string;initial:string}){const [value,setValue]=useState(initial);const [busy,setBusy]=useState(false);const [error,setError]=useState('');async function save(next:string){setBusy(true);setError('');const supabase=createClient();const {error}=await supabase.from('orders').update({status:next}).eq('id',id);if(error)setError('No se pudo actualizar. Solo el Administrador puede cambiar estados.');else setValue(next);setBusy(false)}return <label className="order-status-edit">Estado <select value={value} disabled={busy} onChange={e=>save(e.target.value)}>{options.map(o=><option key={o[0]} value={o[0]}>{o[1]}</option>)}</select>{error&&<small className="form-error">{error}</small>}</label>}
