@@ -1,46 +1,69 @@
 # Paranormal Labs
 
-Tienda online con tres departamentos: Paranormal, Ufología y Holístico. Aplicación construida con Next.js, TypeScript y Supabase.
+Tienda online de Paranormal Labs Uruguay con tres departamentos: Paranormal, Ufología y Holístico y espiritual. Aplicación con Next.js 15, TypeScript y Supabase.
 
-## Requisitos
-- Node.js 20.9+
-- npm
-- Proyecto Supabase configurado
+## Arquitectura
 
-## Configuración
-1. Copia `.env.example` a `.env.local`.
-2. Completa `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` desde Supabase.
-3. Ejecuta `npm install` y `npm run dev`.
+- Frontend estático exportado por Next.js.
+- Publicación automática mediante GitHub Actions y GitHub Pages.
+- Supabase para Auth, PostgreSQL, Storage y Edge Functions.
+- No requiere Vercel ni otro proveedor de hosting.
+- El carrito es único y compartido entre los tres departamentos, con persistencia local en el navegador.
+- Monedas independientes por producto: UYU y USD.
 
 ## Roles
-- `administrator`: administración total.
-- `commercial_management`: gestión de precios, stock y consulta de pedidos.
-- `seller`: consulta de pedidos.
 
-La base de datos activa está en el proyecto Supabase `jlcltwnzyvrxunpdlvjf`. Las migraciones ya se aplicaron allí; revisar y versionar el SQL fuente antes de cualquier despliegue nuevo.
+- `administrator`: acceso total.
+- `commercial_management`: puede actualizar únicamente precios y stock; consulta pedidos.
+- `seller`: solo consulta pedidos.
 
-## Estado
-Base de datos y políticas iniciales configuradas. La interfaz pública inicial está en desarrollo. No configurar pagos reales ni publicar pedidos sin completar pruebas funcionales y de seguridad.
+Los permisos se verifican en Supabase mediante RLS y funciones de base de datos; la interfaz también oculta las secciones no permitidas.
 
-## Funcionalidades añadidas
-- Carrito único compartido entre Paranormal, Ufología y Holístico.
-- Persistencia del carrito en el navegador.
-- Selección de moneda de compra (UYU o USD).
-- Checkout que vuelve a validar precio y stock en la base de datos y crea el pedido en una operación atómica.
-- Acceso de personal y panel de consulta de pedidos protegido por autenticación y rol.
-- Flujo de compilación automatizado en GitHub Actions.
+## Desarrollo local
 
-## Pendiente antes de producción
-- Crear de forma segura el primer usuario administrador y probar los tres roles.
-- Completar edición de productos, precios, stock, estados de pedidos, contenido del sitio y gestión de usuarios.
-- Incorporar controles anti-abuso al endpoint público de checkout (por ejemplo, CAPTCHA y rate limiting).
-- Revisar advertencias de Supabase y ejecutar pruebas funcionales/seguridad.
-- Configurar variables de entorno en el hosting y desplegar.
+1. Copiar `.env.example` a `.env.local`.
+2. Configurar `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+3. Ejecutar `npm install` y `npm run dev`.
 
-## Primer administrador (alta única)
-1. En Supabase, abrí **Edge Functions → Secrets** y agregá `BOOTSTRAP_ADMIN_SECRET` con un valor largo y aleatorio que guardes de forma privada.
-2. Abrí la ruta `/configurar-admin` del sitio, ingresá nombre, correo y ese código. Se enviará una invitación por correo.
-3. El alta se bloquea automáticamente después del primer perfil. No publiques el código ni lo guardes en el repositorio.
-4. Una vez activado el acceso, ingresá por `/ingresar`. Desde el panel podrás invitar Gestión comercial y Vendedores.
+La clave publishable/anon es pública por diseño y se utiliza en el navegador. Nunca incluir la clave `service_role` en el frontend ni en el repositorio.
 
-El endpoint inicial no usa JWT porque todavía no existe un usuario administrador; exige el secreto de alta y una comprobación transaccional de primer usuario. El RPC interno solo es ejecutable por `service_role`.
+## Publicación en GitHub Pages
+
+El workflow `.github/workflows/deploy.yml` construye el sitio estático y publica el directorio `out` cuando hay cambios en `main`.
+
+Configuración inicial necesaria en GitHub:
+1. Abrir **Settings → Pages** del repositorio.
+2. En **Build and deployment**, seleccionar **GitHub Actions** como fuente.
+3. Revisar la ejecución del workflow **Deploy to GitHub Pages** en la pestaña Actions.
+
+El sitio está preparado para el subdirectorio del repositorio `/Paranormallabs`. La URL pública se confirma cuando GitHub complete el primer despliegue.
+
+## Supabase
+
+Proyecto activo: `jlcltwnzyvrxunpdlvjf`.
+
+- RLS activada en las tablas de la aplicación.
+- Checkout público crea órdenes de forma atómica y vuelve a validar precios y stock.
+- El trigger `guard_commercial_product_updates` limita las modificaciones del rol comercial a precios y stock.
+- Buckets de imágenes limitados a formatos permitidos y 5 MB por archivo.
+- Primer administrador protegido por un proceso de alta única y un secreto de Edge Functions.
+
+## Alta inicial del administrador
+
+1. En Supabase, abrir **Edge Functions → Secrets** y crear `BOOTSTRAP_ADMIN_SECRET` con un valor largo y aleatorio.
+2. Una vez publicado el sitio, abrir `/configurar-admin/`, completar nombre y correo del administrador y usar ese secreto.
+3. Aceptar la invitación recibida por correo e ingresar por `/ingresar/`.
+4. Desde el panel, invitar al personal con uno de los otros dos roles.
+
+No compartir el secreto ni guardarlo en GitHub.
+
+## Estado actual y tareas pendientes
+
+- La base de datos está activa, pero todavía no hay productos, categorías, contenido administrable ni perfiles de personal.
+- No hay administrador inicial; requiere el secreto anterior y confirmar el correo que recibirá la invitación.
+- El despliegue requiere activar GitHub Pages con la fuente GitHub Actions una sola vez.
+- Antes de vender, cargar productos reales, imágenes, precios y stock; completar contenido y datos de contacto.
+- Probar pedidos, stock, invitaciones y los tres roles con usuarios reales.
+- El checkout genera pedidos; no procesa pagos en línea.
+- El endpoint público de checkout requiere controles adicionales de abuso antes de abrir ventas a gran escala. Los avisos de funciones SECURITY DEFINER vinculadas a checkout y políticas RLS son intencionales; revisar los asesores de Supabase antes de cambios.
+
