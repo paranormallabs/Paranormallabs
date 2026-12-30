@@ -25,7 +25,7 @@
 
 /* Encabezado global fijo durante la navegación */
 .site-header{position:sticky;top:0;z-index:1000;background:rgba(8,9,12,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.site-header-inner{width:min(1120px,calc(100% - 40px));min-height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-header-inner{width:min(560px,calc(100% - 40px));min-height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .site-header .navlinks{align-items:center;flex-wrap:wrap}
 .site-header .cart-link{display:inline-flex;align-items:center;gap:7px;color:var(--white);font-weight:600}
 .site-header .cart-link span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:20px;background:#ef3340;color:#fff;font-size:12px}
