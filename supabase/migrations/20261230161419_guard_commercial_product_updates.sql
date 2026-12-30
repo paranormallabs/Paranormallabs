@@ -1,0 +1,5 @@
+-- Restrict commercial-management product edits to prices and stock.
+create or replace function public.guard_commercial_product_updates() returns trigger language plpgsql security invoker set search_path=public as $$ begin if public.current_staff_role() = 'commercial_management'::public.staff_role then if (to_jsonb(new) - array['price_uyu','price_usd','stock_quantity','updated_at','updated_by']) is distinct from (to_jsonb(old) - array['price_uyu','price_usd','stock_quantity','updated_at','updated_by']) then raise exception 'Gestión comercial solo puede modificar precios y stock' using errcode='42501'; end if; new.updated_at:=now(); new.updated_by:=auth.uid(); end if; return new; end; $$;
+drop trigger if exists guard_commercial_product_updates on public.products;
+create trigger guard_commercial_product_updates before update on public.products for each row execute function public.guard_commercial_product_updates();
+revoke all on function public.guard_commercial_product_updates() from public,anon,authenticated;
