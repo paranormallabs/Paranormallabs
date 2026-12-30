@@ -36,3 +36,9 @@
 /* Imagen principal del departamento Paranormal */
 .department-image{width:100%;margin:28px 0 0;overflow:hidden;border-bottom:1px solid var(--line)}
 .department-image img{display:block;width:100%;height:auto;object-fit:cover}
+
+
+/* Navegación secundaria debajo de la imagen del carrito */
+.cart-return{padding:12px 0 0;text-align:right;font-size:14px}
+.cart-return a{color:var(--muted);text-decoration:none}
+.cart-return a:hover{color:var(--white)}
