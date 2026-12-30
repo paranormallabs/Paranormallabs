@@ -36,3 +36,11 @@ Base de datos y políticas iniciales configuradas. La interfaz pública inicial 
 - Incorporar controles anti-abuso al endpoint público de checkout (por ejemplo, CAPTCHA y rate limiting).
 - Revisar advertencias de Supabase y ejecutar pruebas funcionales/seguridad.
 - Configurar variables de entorno en el hosting y desplegar.
+
+## Primer administrador (alta única)
+1. En Supabase, abrí **Edge Functions → Secrets** y agregá `BOOTSTRAP_ADMIN_SECRET` con un valor largo y aleatorio que guardes de forma privada.
+2. Abrí la ruta `/configurar-admin` del sitio, ingresá nombre, correo y ese código. Se enviará una invitación por correo.
+3. El alta se bloquea automáticamente después del primer perfil. No publiques el código ni lo guardes en el repositorio.
+4. Una vez activado el acceso, ingresá por `/ingresar`. Desde el panel podrás invitar Gestión comercial y Vendedores.
+
+El endpoint inicial no usa JWT porque todavía no existe un usuario administrador; exige el secreto de alta y una comprobación transaccional de primer usuario. El RPC interno solo es ejecutable por `service_role`.
