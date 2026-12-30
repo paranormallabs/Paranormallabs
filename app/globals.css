@@ -28,7 +28,7 @@
 .site-header{position:sticky;top:0;z-index:1000;width:100%;margin:0;background:rgba(8,9,12,.97);backdrop-filter:blur(14px);border:0;border-bottom:1px solid var(--line)}
 .site-header-inner{width:min(1120px,calc(100% - 40px));min-height:36px;padding:0;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .site-header .brand{flex:0 0 auto;white-space:nowrap;font-size:17px}
-.site-header .navlinks{display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:clamp(8px,1.1vw,16px);font-size:12px;white-space:nowrap}
+.site-header .navlinks{display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:clamp(8px,1.1vw,16px);font-size:18px;white-space:nowrap}
 .site-header .cart-link{display:inline-flex;align-items:center;gap:7px;color:var(--white);font-weight:600;white-space:nowrap}
 .site-header .cart-link span{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#ef3340;color:#fff;font-size:11px}
 @media(max-width:900px){.site-header-inner{min-height:36px;padding:6px 20px;align-items:flex-start;flex-direction:column;gap:5px}.site-header .navlinks{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:7px 14px;font-size:11px}.site-header .brand{font-size:16px}}
