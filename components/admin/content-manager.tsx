@@ -2,7 +2,7 @@
 import {useEffect,useState} from 'react';
 import {createClient} from '@/lib/supabase/client';
 type Content={id:string;content_key:string;title:string|null;body:string|null;image_path:string|null};
-export function ContentManager(){const [rows,setRows]=useState<Content[]>([]);const [busy,setBusy]=useState(true);const [saving,setSaving]=useState(false);const [error,setError]=useState('');const [message,setMessage]=useState('');const [editing,setEditing]=useState<string|null>(null);const [key,setKey]=useState('');const [title,setTitle]=useState('');const [body,setBody]=useState('');const [image,setImage]=useState('');const [file,setFile]=useState<File|null>(null);const supabase=createClient() as any;
+export function ContentManager(){const [rows,setRows]=useState<Content[]>([]);const [busy,setBusy]=useState(true);const [saving,setSaving]=useState(false);const [error,setError]=useState('');const [message,setMessage]=useState('');const [editing,setEditing]=useState<string|null>(null);const [key,setKey]=useState('');const [title,setTitle]=useState('');const [body,setBody]=useState('');const [image,setImage]=useState('');const [file,setFile]=useState<File|null>(null);const supabase=createClient() as unknown as import('@supabase/supabase-js').SupabaseClient;
 async function load(){setBusy(true);const {data,error}=await supabase.from('site_content').select('id,content_key,title,body,image_path').order('content_key');if(error)setError('No se pudo cargar el contenido.');else setRows((data||[]) as Content[]);setBusy(false)}
 useEffect(()=>{void load()},[]);
 function reset(){setEditing(null);setKey('');setTitle('');setBody('');setImage('');setFile(null)}
