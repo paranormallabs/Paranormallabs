@@ -96,3 +96,14 @@
 .orders-filters{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;margin:18px 0}
 .orders-filters input,.orders-filters select{background:#0c0d11;border:1px solid var(--line);color:#fff;padding:11px;font:inherit;min-width:0}
 @media(max-width:760px){.orders-filters{grid-template-columns:1fr}}
+
+.manager-head-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+@media print{
+ body.print-catalog *{visibility:hidden!important}
+ body.print-catalog .manager-head h2,body.print-catalog .manager-list,body.print-catalog .manager-list *{visibility:visible!important}
+ body.print-catalog .manager-list{position:absolute;left:0;top:0;width:100%;display:grid;gap:8px}
+ body.print-catalog .manager-product{background:#fff!important;color:#111!important;border:1px solid #bbb;break-inside:avoid}
+ body.print-catalog .manager-product small,body.print-catalog .manager-prices{color:#333!important}
+ body.print-catalog .manager-actions{display:none!important}
+ body.print-catalog .content-thumb{width:55px;height:45px}
+}
