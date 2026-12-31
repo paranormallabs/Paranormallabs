@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react';
 import {createClient} from '@/lib/supabase/client';
 type Application={id:string;full_name:string;email:string;phone:string;address_line:string|null;city:string|null;department_region:string|null;postal_code:string|null;customer_note:string|null;status:string;created_at:string};
 export function CustomerApplicationsManager(){
- const [rows,setRows]=useState<Application[]>([]);const [busy,setBusy]=useState('');const [error,setError]=useState('');const [message,setMessage]=useState('');const [temporary,setTemporary]=useState<{email:string;password:string}|null>(null);const db=createClient();
+ const [rows,setRows]=useState<Application[]>([]);const [busy,setBusy]=useState('');const [error,setError]=useState('');const [message,setMessage]=useState('');const [temporary,setTemporary]=useState<{email:string;password:string}|null>(null);const db=createClient() as unknown as import('@supabase/supabase-js').SupabaseClient;
  async function load(){const {data,error}=await db.from('customer_applications').select('*').order('created_at',{ascending:false}).limit(300);if(error)setError('No se pudieron cargar las solicitudes: '+error.message);else setRows((data||[]) as Application[])}
  useEffect(()=>{void load()},[]);
  async function action(row:Application,action:'approve'|'reject'){setBusy(row.id);setError('');setMessage('');setTemporary(null);
