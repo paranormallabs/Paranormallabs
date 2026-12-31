@@ -1,2 +1,4 @@
-import {redirect} from 'next/navigation';
-export default function RegistroRedirect(){redirect('/admin')}
+'use client';
+import {useEffect} from 'react';
+import {useRouter} from 'next/navigation';
+export default function RedirectToAdminTab(){const router=useRouter();useEffect(()=>{router.replace('/admin?tab=activity')},[router]);return <main className="wrap section"><p>Abriendo administración…</p></main>}
