@@ -33,7 +33,7 @@ export function ProductsManager({role}:{role:Role}){
     else if(/public_code/i.test(constraint)) explanation='El código público del producto ya existe. Volvé a intentar; si persiste, contactá al administrador.';
     else explanation='Ya existe otro registro con uno de los valores únicos ingresados. Detalle: '+(dbError.message||'valor duplicado');
   }else if(dbError.code==='42501'||/row-level security|permission denied/i.test(dbError.message||'')){
-    explanation='No tenés permisos suficientes para guardar este producto. Verificá tu rol y los permisos de la base de datos.';
+    explanation='La base de datos rechazó el guardado ('+(dbError.code||'sin código')+'): '+(dbError.message||'motivo no informado')+(dbError.details?' · Detalle: '+dbError.details:'')+(dbError.hint?' · Ayuda: '+dbError.hint:'');
   }else if(dbError.code==='23502'){
     explanation='Falta completar un dato obligatorio. Detalle: '+(dbError.message||'campo requerido');
   }else if(dbError.code==='23503'){
