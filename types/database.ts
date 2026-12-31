@@ -568,7 +568,7 @@ export type Database = {
         | "shipped"
         | "delivered"
         | "cancelled"
-      staff_role: "administrator" | "commercial_management" | "seller"
+      staff_role: "administrator" | "commercial_management" | "seller" | "customer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -706,7 +706,7 @@ export const Constants = {
         "delivered",
         "cancelled",
       ],
-      staff_role: ["administrator", "commercial_management", "seller"],
+      staff_role: ["administrator", "commercial_management", "seller", "customer"],
     },
   },
 } as const
