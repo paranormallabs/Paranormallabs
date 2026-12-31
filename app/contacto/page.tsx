@@ -1,15 +1,14 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {useSearchParams} from 'next/navigation';
 import {createClient} from '@/lib/supabase/client';
 type OrderResult={order_number:number;tracking_code:string;status:string;total:number;currency:string;created_at:string;items:{name:string;quantity:number;line_total:number}[]};
 const labels:Record<string,string>={pending:'Pendiente',confirmed:'En proceso',preparing:'En proceso',shipped:'En proceso',delivered:'Entregado',cancelled:'Cancelado'};
 const money=(n:number,c:string)=>new Intl.NumberFormat('es-UY',{style:'currency',currency:c,maximumFractionDigits:2}).format(n);
 export default function ContactPage(){
- const params=useSearchParams();const [content,setContent]=useState<{title:string|null;body:string|null}|null>(null);
+ const [content,setContent]=useState<{title:string|null;body:string|null}|null>(null);
  const [orderNumber,setOrderNumber]=useState('');const [email,setEmail]=useState('');const [phone,setPhone]=useState('');
  const [order,setOrder]=useState<OrderResult|null>(null);const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [message,setMessage]=useState('');
- useEffect(()=>{const value=params.get('pedido');if(value)setOrderNumber(value)},[params]);
+ useEffect(()=>{const value=new URLSearchParams(window.location.search).get('pedido');if(value)setOrderNumber(value)},[]);
  useEffect(()=>{let active=true;(async()=>{const {data}=await createClient().from('site_content').select('title,body').eq('content_key','contact-title').maybeSingle();if(active)setContent(data)})();return()=>{active=false}},[]);
  async function lookup(e:React.FormEvent){e.preventDefault();setBusy(true);setError('');setMessage('');setOrder(null);try{const db=createClient() as unknown as import('@supabase/supabase-js').SupabaseClient;const {data,error}=await db.rpc('lookup_public_order',{p_order_number:Number(orderNumber),p_email:email,p_phone:phone});if(error)throw error;const result=Array.isArray(data)?data[0]:null;if(!result)throw new Error('No encontramos un pedido con esos datos. Revisá el número, el correo y el celular.');setOrder(result as OrderResult)}catch(err){setError(err instanceof Error?err.message:'No se pudo consultar el pedido.')}finally{setBusy(false)}}
  async function cancel(){if(!order||!window.confirm('¿Querés cancelar este pedido? Esta acción no se puede deshacer.'))return;setBusy(true);setError('');setMessage('');try{const db=createClient() as unknown as import('@supabase/supabase-js').SupabaseClient;const {data,error}=await db.rpc('cancel_public_order',{p_order_number:Number(orderNumber),p_email:email,p_phone:phone});if(error)throw error;const result=Array.isArray(data)?data[0]:null;if(!result)throw new Error('No se pudo confirmar la cancelación.');setOrder(old=>old?{...old,status:'cancelled'}:old);setMessage('Tu pedido fue cancelado. El stock fue actualizado.')}catch(err){setError(err instanceof Error?err.message:'No se pudo cancelar el pedido.')}finally{setBusy(false)}}
