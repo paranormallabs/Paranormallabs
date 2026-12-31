@@ -24,8 +24,14 @@ Deno.serve(async(req:Request)=>{
   }
   if(action==="update"){
    const id=String(body.id||"");const email=String(body.email||"").trim().toLowerCase();const full_name=String(body.full_name||"").trim();const staffRole=String(body.role||"seller");const is_active=Boolean(body.is_active);
-   if(!id||full_name.length<2||!["administrator","commercial_management","seller"].includes(staffRole))return reply({error:"Datos de usuario inválidos."},400);
-   const {error:authUpdateError}=await admin.auth.admin.updateUserById(id,{email:email||undefined,email_confirm:true,user_metadata:{full_name}});
+   if(!id||!email.includes("@")||full_name.length<2||!["administrator","commercial_management","seller"].includes(staffRole))return reply({error:"Datos de usuario inválidos."},400);
+   const {data:existing}=await admin.from("profiles").select("role,is_active").eq("id",id).maybeSingle();
+   if(!existing)return reply({error:"El usuario no existe."},404);
+   if(existing.role==="administrator"&&existing.is_active&&(staffRole!=="administrator"||!is_active)){
+    const {count}=await admin.from("profiles").select("id",{count:"exact",head:true}).eq("role","administrator").eq("is_active",true);
+    if((count||0)<=1)return reply({error:"No se puede quitar el acceso al último administrador activo."},400);
+   }
+   const {error:authUpdateError}=await admin.auth.admin.updateUserById(id,{email,email_confirm:true,user_metadata:{full_name}});
    if(authUpdateError)return reply({error:authUpdateError.message},400);
    const {error}=await admin.from("profiles").update({email:email||null,full_name,role:staffRole,is_active}).eq("id",id);
    if(error)return reply({error:error.message},400);
