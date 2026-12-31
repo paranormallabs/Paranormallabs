@@ -1,0 +1,1 @@
+create unique index if not exists products_sku_lower_uidx on public.products(lower(sku)) where sku is not null and btrim(sku)<>'';
