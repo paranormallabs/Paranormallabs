@@ -18,7 +18,7 @@ Deno.serve(async(req:Request)=>{
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||full_name.length<2||!["administrator","commercial_management","seller"].includes(staffRole))return reply({error:"Revisá el correo, el nombre y el rol."},400);
    const password=temporaryPassword();const {data,error}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{full_name}});
    if(error||!data.user)return reply({error:error?.message||"No se pudo crear el usuario."},400);
-   const {error:profileError}=await admin.from("profiles").upsert({id:data.user.id,email,full_name,role:staffRole,is_active:true,must_change_password:true},{onConflict:"id"});
+   const {error:profileError}=await admin.from("profiles").upsert({id:data.user.id,email,full_name,role:staffRole,is_active:true,must_change_password:true,temporary_password_created_at:new Date().toISOString()},{onConflict:"id"});
    if(profileError){await admin.auth.admin.deleteUser(data.user.id);return reply({error:"No se pudo crear el perfil: "+profileError.message},500)}
    return reply({success:true,email,temporary_password:password});
   }
@@ -36,7 +36,7 @@ Deno.serve(async(req:Request)=>{
    const id=String(body.id||"");if(!id)return reply({error:"Falta el usuario."},400);
    const password=temporaryPassword();const {error}=await admin.auth.admin.updateUserById(id,{password});
    if(error)return reply({error:error.message},400);
-   const {error:profileError}=await admin.from("profiles").update({must_change_password:true}).eq("id",id);
+   const {error:profileError}=await admin.from("profiles").update({must_change_password:true,temporary_password_created_at:new Date().toISOString()}).eq("id",id);
    if(profileError)return reply({error:"La contraseña cambió, pero no se pudo activar el cambio obligatorio: "+profileError.message},500);
    return reply({success:true,temporary_password:password});
   }
