@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import {useEffect,useState} from 'react';
+import {useState} from 'react';
 import {createClient} from '@/lib/supabase/client';
 import {useCart} from '@/components/cart/cart-provider';
 type Currency='UYU'|'USD';
