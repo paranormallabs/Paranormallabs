@@ -25,9 +25,10 @@ Deno.serve(async(req:Request)=>{
   if(action==="update"){
    const id=String(body.id||"");const email=String(body.email||"").trim().toLowerCase();const full_name=String(body.full_name||"").trim();const staffRole=String(body.role||"seller");const is_active=Boolean(body.is_active);
    if(!id||full_name.length<2||!["administrator","commercial_management","seller"].includes(staffRole))return reply({error:"Datos de usuario inválidos."},400);
+   const {error:authUpdateError}=await admin.auth.admin.updateUserById(id,{email:email||undefined,email_confirm:true,user_metadata:{full_name}});
+   if(authUpdateError)return reply({error:authUpdateError.message},400);
    const {error}=await admin.from("profiles").update({email:email||null,full_name,role:staffRole,is_active}).eq("id",id);
    if(error)return reply({error:error.message},400);
-   const {error:authUpdateError}=await admin.auth.admin.updateUserById(id,{user_metadata:{full_name}});
    if(authUpdateError)return reply({error:"El perfil se actualizó, pero no los datos de Auth: "+authUpdateError.message},400);
    return reply({success:true});
   }
