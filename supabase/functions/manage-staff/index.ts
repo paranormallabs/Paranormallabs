@@ -32,6 +32,14 @@ Deno.serve(async(req:Request)=>{
    if(authUpdateError)return reply({error:"El perfil se actualizó, pero no los datos de Auth: "+authUpdateError.message},400);
    return reply({success:true});
   }
+  if(action==="reset"){
+   const id=String(body.id||"");if(!id)return reply({error:"Falta el usuario."},400);
+   const password=temporaryPassword();const {error}=await admin.auth.admin.updateUserById(id,{password});
+   if(error)return reply({error:error.message},400);
+   const {error:profileError}=await admin.from("profiles").update({must_change_password:true}).eq("id",id);
+   if(profileError)return reply({error:"La contraseña cambió, pero no se pudo activar el cambio obligatorio: "+profileError.message},500);
+   return reply({success:true,temporary_password:password});
+  }
   if(action==="delete"){
    const id=String(body.id||"");if(!id)return reply({error:"Falta el usuario."},400);if(id===user.id)return reply({error:"No podés eliminar tu propio usuario mientras estás conectado."},400);
    const {data:target}=await admin.from("profiles").select("role").eq("id",id).maybeSingle();if(!target)return reply({error:"El usuario no existe."},404);
