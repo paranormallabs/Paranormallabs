@@ -107,3 +107,5 @@
  body.print-catalog .manager-actions{display:none!important}
  body.print-catalog .content-thumb{width:55px;height:45px}
 }
+
+.product-qr{display:block;width:180px;height:180px;object-fit:contain;margin:16px 0;border:1px solid #ddd;background:#fff;padding:6px}.audit-json{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;background:#08090c;color:#d9dce4;border:1px solid var(--line);padding:14px;font-size:11px}.order-card details summary{cursor:pointer;color:var(--muted);font-size:13px;padding:8px 0}
