@@ -4,7 +4,7 @@ import {createClient} from '@/lib/supabase/client';
 import {AdminGate,useAdminRole,type StaffRole} from '@/components/admin/admin-gate';
 import {OrderStatusEditor} from '@/components/admin/order-status-editor';
 type Order={id:string;order_number:number;status:string;currency:string;total:number;created_at:string;customers:{full_name:string;email:string;phone:string;city:string|null;department_region:string|null}|null;order_items:{product_name_snapshot:string;quantity:number;unit_price:number;line_total:number;department:string}[]};
-const status:Record<string,string>={pending:'Pendiente',confirmed:'Confirmado',preparing:'En preparación',shipped:'Enviado',delivered:'Entregado',cancelled:'Cancelado'};
+const status:Record<string,string>={pending:'Pendiente',confirmed:'En proceso',preparing:'En proceso',shipped:'En proceso',delivered:'Entregado',cancelled:'Cancelado'};
 const money=(n:number,c:string)=>new Intl.NumberFormat('es-UY',{style:'currency',currency:c,maximumFractionDigits:2}).format(n);
 function OrdersPanel(){const role=useAdminRole() as StaffRole;const [orders,setOrders]=useState<Order[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState(false);
  useEffect(()=>{let active=true;(async()=>{const supabase=createClient();const {data,error}=await supabase.from('orders').select('id,order_number,status,currency,total,created_at,customers(full_name,email,phone,city,department_region),order_items(product_name_snapshot,quantity,unit_price,line_total,department)').order('created_at',{ascending:false}).limit(100);if(!active)return;if(error)setError(true);else setOrders((data??[]) as unknown as Order[]);setLoading(false)})();return()=>{active=false}},[]);
