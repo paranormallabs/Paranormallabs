@@ -88,3 +88,7 @@
  .sheet-photos img{max-height:115mm;break-inside:avoid}
  @page{size:A4;margin:10mm}
 }
+
+.admin-shortcuts{display:flex;gap:12px;flex-wrap:wrap;padding:18px 0 0}
+.admin-shortcuts a{display:inline-flex;padding:11px 15px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:700}
+.admin-shortcuts a:hover{border-color:#ef4650}
