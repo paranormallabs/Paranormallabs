@@ -92,3 +92,7 @@
 .admin-shortcuts{display:flex;gap:12px;flex-wrap:wrap;padding:18px 0 0}
 .admin-shortcuts a{display:inline-flex;padding:11px 15px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:700}
 .admin-shortcuts a:hover{border-color:#ef4650}
+
+.orders-filters{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;margin:18px 0}
+.orders-filters input,.orders-filters select{background:#0c0d11;border:1px solid var(--line);color:#fff;padding:11px;font:inherit;min-width:0}
+@media(max-width:760px){.orders-filters{grid-template-columns:1fr}}
