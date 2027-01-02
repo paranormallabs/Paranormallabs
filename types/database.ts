@@ -183,6 +183,7 @@ export type Database = {
           quantity: number
           sku_snapshot: string | null
           unit_price: number
+          currency: Database["public"]["Enums"]["currency_code"]
         }
         ComputedFields: never
         Insert: {
@@ -195,6 +196,7 @@ export type Database = {
           quantity: number
           sku_snapshot?: string | null
           unit_price: number
+          currency?: Database["public"]["Enums"]["currency_code"]
         }
         Update: {
           department?: Database["public"]["Enums"]["department_code"]
@@ -206,6 +208,7 @@ export type Database = {
           quantity?: number
           sku_snapshot?: string | null
           unit_price?: number
+          currency?: Database["public"]["Enums"]["currency_code"]
         }
         Relationships: [
           {
@@ -234,6 +237,8 @@ export type Database = {
           id: string
           order_number: number
           shipping_amount: number
+          subtotal_uyu: number
+          subtotal_usd: number
           status: Database["public"]["Enums"]["order_status"]
           subtotal: number
           total: number
@@ -249,6 +254,8 @@ export type Database = {
           id?: string
           order_number?: never
           shipping_amount?: number
+          subtotal_uyu?: number
+          subtotal_usd?: number
           status?: Database["public"]["Enums"]["order_status"]
           subtotal: number
           total: number
@@ -559,7 +566,7 @@ export type Database = {
       is_administrator: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
-      currency_code: "UYU" | "USD"
+      currency_code: "UYU" | "USD" | "MIXED"
       department_code: "paranormal" | "ufologico" | "holistico"
       order_status:
         | "pending"
@@ -696,7 +703,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      currency_code: ["UYU", "USD"],
+      currency_code: ["UYU", "USD", "MIXED"],
       department_code: ["paranormal", "ufologico", "holistico"],
       order_status: [
         "pending",
