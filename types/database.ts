@@ -344,6 +344,9 @@ export type Database = {
       }
       products: {
         Row: {
+          catalog_image_x: number
+          catalog_image_y: number
+          catalog_image_zoom: number
           category_id: string | null
           created_at: string
           created_by: string | null
@@ -365,6 +368,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          catalog_image_x?: number
+          catalog_image_y?: number
+          catalog_image_zoom?: number
           category_id?: string | null
           created_at?: string
           created_by?: string | null
@@ -385,6 +391,9 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
+          catalog_image_x?: number
+          catalog_image_y?: number
+          catalog_image_zoom?: number
           category_id?: string | null
           created_at?: string
           created_by?: string | null
