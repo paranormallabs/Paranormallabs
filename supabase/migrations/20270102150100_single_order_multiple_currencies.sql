@@ -10,7 +10,7 @@ create or replace function public.create_public_orders(
  p_full_name text,p_email text,p_phone text,p_items jsonb,
  p_customer_note text default null,p_address_line text default null,p_city text default null,p_region text default null,p_postal_code text default null
 )
-returns table(order_id uuid,order_number bigint,total numeric,currency public.currency_code)
+returns table(order_id uuid,order_number bigint,total numeric,currency public.currency_code,subtotal_uyu numeric,subtotal_usd numeric)
 language plpgsql security definer set search_path=public as $function$
 declare
  v_customer_id uuid; v_order_id uuid; v_order_number bigint;
@@ -82,7 +82,7 @@ begin
  end loop;
  update public.orders set subtotal=v_subtotal_uyu+v_subtotal_usd,subtotal_uyu=v_subtotal_uyu,
    subtotal_usd=v_subtotal_usd,total=v_subtotal_uyu+v_subtotal_usd,updated_at=now() where id=v_order_id;
- return query select v_order_id,v_order_number,v_subtotal_uyu+v_subtotal_usd,v_order_currency;
+ return query select v_order_id,v_order_number,v_subtotal_uyu+v_subtotal_usd,v_order_currency,v_subtotal_uyu,v_subtotal_usd;
 end;
 $function$;
 revoke all on function public.create_public_orders(text,text,text,jsonb,text,text,text,text,text) from public,anon;
