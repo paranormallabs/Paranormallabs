@@ -270,6 +270,8 @@ export type Database = {
           id?: string
           order_number?: never
           shipping_amount?: number
+          subtotal_uyu?: number
+          subtotal_usd?: number
           status?: Database["public"]["Enums"]["order_status"]
           subtotal?: number
           total?: number
@@ -557,6 +559,41 @@ export type Database = {
           order_id: string
           order_number: number
           total: number
+        }[]
+      }
+      create_public_orders: {
+        Args: {
+          p_address_line?: string
+          p_city?: string
+          p_customer_note?: string
+          p_email: string
+          p_full_name: string
+          p_items: Json
+          p_phone: string
+          p_postal_code?: string
+          p_region?: string
+        }
+        Returns: {
+          order_id: string
+          order_number: number
+          total: number
+          currency: Database["public"]["Enums"]["currency_code"]
+          subtotal_uyu: number
+          subtotal_usd: number
+        }[]
+      }
+      lookup_public_order: {
+        Args: { p_email: string; p_order_number: number; p_phone: string }
+        Returns: {
+          order_number: number
+          tracking_code: string
+          status: Database["public"]["Enums"]["order_status"]
+          total: number
+          currency: Database["public"]["Enums"]["currency_code"]
+          created_at: string
+          items: Json
+          subtotal_uyu: number
+          subtotal_usd: number
         }[]
       }
       current_staff_role: {
